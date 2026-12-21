@@ -1,0 +1,35 @@
+# Build directory
+/build/
+
+# VS Code settings
+/.vscode/
+
+# Generated results
+/results/
+
+# Object files
+*.o
+
+# Static libraries
+*.a
+
+# Shared libraries
+*.so
+*.so.*
+
+# Test executables
+/tests/byte_order
+/tests/byte_order_test
+/tests/serialization_test
+/tests/struct_size_test
+
+# Log files
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment settings
+.env
+.env.*
