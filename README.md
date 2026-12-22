@@ -49,7 +49,32 @@ cmake --build build --target validator_report
 | AcceptsMaxVelocity | 차량 속도 최댓값 검증 |
 | RejectsVelocityAboveMax | 차량 속도 상한 초과 검증 |
 
+### Validator Boundary Tests
 
+GoogleTest의 매개변수화 테스트(Parameterized Test)를
+활용하여 차량 상태 메시지의 필드별 유효 범위를 검증한다.
+
+정상 입력값, 최솟값, 최댓값 및 유효 범위를 벗어나는
+입력값에 대한 테스트를 수행한다.
+
+| Field | Test Cases | Result |
+|---|---:|---|
+| Vehicle ID | 4 | PASS |
+| Session ID | 2 | PASS |
+| Sequence Number | 2 | PASS |
+| Position X | 4 | PASS |
+| Position Y | 4 | PASS |
+| Velocity | 3 | PASS |
+| Acceleration | 4 | PASS |
+| Heading | 3 | PASS |
+| Total | 26 | PASS |
+
+### Test Report
+
+- Test Framework: GoogleTest
+- Test Runner: CTest
+- Report Format: JSON
+- Report Path: results/gtest/validator/latest.json
 
 ## Development Progress
 
@@ -73,6 +98,11 @@ cmake --build build --target validator_report
 - [x] 프로토콜 모듈 분리
 - [x] CMake 빌드 시스템 구축
 - [x] CTest 적용
+- [x] GoogleTest 연동
+- [x] JSON 테스트 보고서 자동 생성
+- [x] Validator 경계값 테스트
+- [ ] Serializer 단위 테스트
+- [ ] Deserializer 단위 테스트
 - [ ] GoogleTest 기반 단위 테스트
 - [ ] GitHub Actions 기반 CI 구축
 
