@@ -41,7 +41,28 @@
 - [ ] 멀티스레드 및 동시성 제어
 - [ ] Fast DDS 연동
 
-### Phase 6. System Verification
-- [ ] Python 기반 자동 검증
-- [ ] 성능 측정 및 분석
-- [ ] 성능 최적화
+### Phase 6. Automatic Verification
+
+- [ ] JSON 기반 테스트 데이터 관리
+- [ ] Python 기반 자동 검증 시스템
+- [ ] 통신 시나리오 자동 실행
+- [ ] 검증 결과 수집 및 분석
+
+### Phase 7. AI Agent
+
+- [ ] LLM 연동
+- [ ] 요구사항 자동 분석
+- [ ] 테스트 케이스 자동 생성
+- [ ] Tool Calling 기반 테스트 실행
+- [ ] 오류 원인 분석
+- [ ] 추가 테스트 자율 생성
+- [ ] 검증 보고서 자동 생성
+
+### Phase 8. Performance Evaluation
+
+- [ ] 통신 지연시간 측정
+- [ ] 다중 차량 처리 성능 평가
+- [ ] CPU 및 메모리 사용량 분석
+- [ ] 코드 커버리지 분석
+- [ ] Mutation Testing
+- [ ] AI 기반 테스트 결함 검출 성능 비교
