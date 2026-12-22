@@ -44,3 +44,42 @@ add_test(
     NAME serialization_test
     COMMAND serialization_test
 )
+
+# GoogleTest 검색
+find_package(GTest REQUIRED)
+
+# GoogleTest 관련 CMake 기능 사용
+include(GoogleTest)
+
+# Validator 테스트 실행 파일 생성
+add_executable(validator_test
+    tests/validator_test.cc
+)
+
+# 라이브러리 연결
+target_link_libraries(validator_test PRIVATE
+    vehicle_protocol
+    GTest::gtest_main
+)
+
+# 개별 테스트를 CTest에 등록
+gtest_discover_tests(validator_test)
+
+# Validator 테스트 결과 저장 경로
+set(VALIDATOR_RESULT_DIR
+    "${PROJECT_SOURCE_DIR}/results/gtest/validator"
+)
+
+# Validator 테스트 실행 및 JSON 보고서 생성
+add_custom_target(validator_report
+
+    COMMAND "${CMAKE_COMMAND}" -E make_directory
+            "${VALIDATOR_RESULT_DIR}"
+
+    COMMAND "$<TARGET_FILE:validator_test>"
+            "--gtest_output=json:${VALIDATOR_RESULT_DIR}/latest.json"
+
+    DEPENDS validator_test
+
+    VERBATIM
+)

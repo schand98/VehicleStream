@@ -4,6 +4,52 @@
 
 - [System Requirements](docs/requirements.md)
 
+## Testing
+
+### GoogleTest 설치
+
+```bash
+sudo apt update
+sudo apt install libgtest-dev
+```
+
+### 프로젝트 빌드
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build --parallel
+```
+
+### 전체 테스트 실행
+
+```bash
+ctest --test-dir build --output-on-failure
+```
+
+### Validator 단위 테스트 실행
+
+```bash
+./build/validator_test
+```
+
+### JSON 테스트 보고서 생성
+
+```bash
+cmake --build build --target validator_report
+```
+
+테스트 결과는 `results/gtest/validator/latest.json`에 저장된다.
+
+### 현재 테스트 범위
+
+| Test | Description |
+|---|---|
+| Golden Vector | 메시지 바이트 규격 검증 |
+| Round-Trip | 직렬화 및 역직렬화 데이터 일치 검증 |
+| AcceptsMaxVelocity | 차량 속도 최댓값 검증 |
+| RejectsVelocityAboveMax | 차량 속도 상한 초과 검증 |
+
+
 
 ## Development Progress
 
