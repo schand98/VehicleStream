@@ -15,7 +15,7 @@ namespace
 {
     bool validateVehicleId(uint32_t vehicleId)
     {
-        return vehicleId >= 1 && vehicleId < 100000;
+        return vehicleId >= 1 && vehicleId <= 100000;
     }
 
     bool validateSessionId(uint32_t sessionId)
