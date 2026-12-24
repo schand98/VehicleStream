@@ -1,0 +1,63 @@
+name: VehicleStream CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install build tools and GoogleTest
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake libgtest-dev
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+
+      - name: Build
+        id: build
+        run: cmake --build build --parallel 2
+
+      - name: Run CTest
+        run: |
+          mkdir -p results/ctest
+          ctest --test-dir build --output-on-failure --no-tests=error \
+            --output-log "$PWD/results/ctest/ctest.log" \
+            --output-junit "$PWD/results/ctest/junit.xml"
+
+      - name: Generate GoogleTest JSON reports
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          status=0
+          for module in validator serializer deserializer; do
+            cmake --build build --target "${module}_report" || status=1
+            test -s "results/gtest/${module}/latest.json" || status=1
+          done
+          exit "$status"
+
+      - name: Upload test results
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results
+          path: |
+            results/ctest/ctest.log
+            results/ctest/junit.xml
+            results/gtest/*/latest.json
+          if-no-files-found: error
+          retention-days: 14
