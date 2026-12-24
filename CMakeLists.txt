@@ -83,3 +83,35 @@ add_custom_target(validator_report
 
     VERBATIM
 )
+
+add_executable(
+    serializer_test
+    tests/serializer_test.cc
+)
+
+target_link_libraries(
+    serializer_test
+    PRIVATE
+    vehicle_protocol
+    GTest::gtest_main
+)
+
+gtest_discover_tests(serializer_test)
+
+# Serializer 테스트 결과 저장 경로
+set(SERIALIZER_RESULT_DIR
+    "${PROJECT_SOURCE_DIR}/results/gtest/serializer"
+)
+
+# Serializer 테스트 실행 및 JSON 보고서 생성
+add_custom_target(serializer_report
+    COMMAND "${CMAKE_COMMAND}" -E make_directory
+            "${SERIALIZER_RESULT_DIR}"
+
+    COMMAND "$<TARGET_FILE:serializer_test>"
+            "--gtest_output=json:${SERIALIZER_RESULT_DIR}/latest.json"
+
+    DEPENDS serializer_test
+    VERBATIM
+)
+
