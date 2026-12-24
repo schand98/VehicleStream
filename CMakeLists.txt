@@ -115,3 +115,32 @@ add_custom_target(serializer_report
     VERBATIM
 )
 
+add_executable(
+    deserializer_test
+    tests/deserializer_test.cc
+)
+
+target_link_libraries(
+    deserializer_test
+    PRIVATE
+    vehicle_protocol
+    GTest::gtest_main
+)
+
+gtest_discover_tests(deserializer_test)
+
+set(DESERIALIZER_RESULT_DIR
+    "${PROJECT_SOURCE_DIR}/results/gtest/deserializer"
+)
+
+add_custom_target(deserializer_report
+    COMMAND "${CMAKE_COMMAND}" -E make_directory
+            "${DESERIALIZER_RESULT_DIR}"
+
+    COMMAND "$<TARGET_FILE:deserializer_test>"
+            "--gtest_output=json:${DESERIALIZER_RESULT_DIR}/latest.json"
+
+    DEPENDS deserializer_test
+    VERBATIM
+)
+

@@ -102,3 +102,4 @@ GoogleTest의 매개변수화 테스트(Parameterized Test)를
 - Validator 경계값 테스트 구현
 - JSON 기반 테스트 결과 저장 자동화
 - Serializer 버퍼 경계값 및 메모리 변경 검증
+- Deserializer 메시지 길이 및 오류 발생 시 데이터 무결성 검증
