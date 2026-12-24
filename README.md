@@ -104,3 +104,4 @@ GoogleTest의 매개변수화 테스트(Parameterized Test)를
 - Serializer 버퍼 경계값 및 메모리 변경 검증
 - Deserializer 메시지 길이 및 오류 발생 시 데이터 무결성 검증
 - CMake 함수화를 통한 테스트 등록 자동화 및 중복 설정 제거
+- GitHub Actions 기반 CI 환경 구축 및 테스트 결과 자동 저장
