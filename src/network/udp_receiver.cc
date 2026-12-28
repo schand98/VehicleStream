@@ -5,6 +5,13 @@
 #include <arpa/inet.h>
 #include <unistd.h>
 
+#include "protocol/VehicleStatus.h"
+#include "protocol/Validator.h"
+
+#include <array>
+#include <cstdint>
+#include <cstddef>
+
 using namespace std;
 
 int main()
@@ -39,10 +46,40 @@ int main()
     cout << "Bind successful" << endl;
     cout << "Listening on 127.0.0.1:50000" << endl;
 
-    //바인딩 상태 확인하기 위해 임시코드
-    cout << "Press Enter to exit..." << endl;
+    //수신 버퍼 생성
+    array<uint8_t, VEHICLE_STATUS_SIZE> buffer{};
 
-    cin.get();
+    //UDP 메시지 수신
+    const ssize_t receivedSize = recvfrom(
+        sockFd,
+        buffer.data(),
+        buffer.size(),
+        MSG_TRUNC,
+        nullptr,
+        nullptr
+    );
+
+    //수신 오류 검사
+    if (receivedSize == -1)
+    {
+        perror("recvfrom");
+        close(sockFd);
+        return 1;
+    }
+
+    //수신 길이 자료형 변환
+    const auto length = static_cast<size_t>(receivedSize);
+
+    cout << "Datagram length: " << length << " bytes" << endl;
+
+    if (!validateMessageLength(length))
+    {
+        cerr << "Invalid message length" << endl;
+        close(sockFd);
+        return 1;
+    }
+
+    cout << "Valid message length" << endl;
 
     close(sockFd);
 
