@@ -11,10 +11,57 @@
 #include <arpa/inet.h>
 #include <unistd.h>
 
+#include "protocol/Serializer.h"
+#include "protocol/Validator.h"
+
 using namespace std;
 
 int main()
 {
+
+    VehicleStatus status{};
+
+    status.vehicleId = 100;
+    status.sessionId = 200;
+    status.sequenceNumber = 300;
+
+    status.timestamp = 1000000;
+
+    status.positionX = -1000;
+    status.positionY = 2500;
+
+    status.velocity = 1234;
+    status.acceleration = -250;
+    status.heading = 9000;
+
+    //송신 데이터 유효성 검사
+    const auto result = validateVehicleStatus(status);
+
+    if (result != ValidationResult::Success)
+    {
+        cerr << "Invalid outgoing status: "
+             << validationResultName(result) << endl;
+
+        return 1;
+    }
+
+    //송신 버퍼 생성
+    array<uint8_t, VEHICLE_STATUS_SIZE> buffer{};
+
+    size_t writtenSize = 0;
+
+    //차량 상태 직렬화
+    if (!serializeVehicleStatus(
+            status,
+            buffer.data(),
+            buffer.size(),
+            writtenSize))
+    {
+        cerr << "Serialization failed" << endl;
+
+        return 1;
+    }
+
     //UDP 송신 소켓 생성
     const int sockFd = socket(AF_INET, SOCK_DGRAM, 0);
 
@@ -34,17 +81,12 @@ int main()
     destAddr.sin_port = htons(50000);
     destAddr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
 
-    //송신 데이터 크기 설정과
-    constexpr size_t kSendSize = VEHICLE_STATUS_SIZE;
-
-    //송신 버퍼 생성
-    array<uint8_t, kSendSize> buffer{};
 
     //UDP 데이터 송신
     const ssize_t sentSize = sendto(
         sockFd,
         buffer.data(),
-        buffer.size(),
+        writtenSize,
         0,
         reinterpret_cast<const sockaddr*>(&destAddr),
         sizeof(destAddr)
@@ -61,7 +103,7 @@ int main()
     }
 
     //송신 길이 검사
-    if (static_cast<size_t>(sentSize) != buffer.size())
+    if (static_cast<size_t>(sentSize) != writtenSize)
     {
         cerr << "Unexpected send length" << endl;
 

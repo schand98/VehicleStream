@@ -7,6 +7,7 @@
 
 #include "protocol/VehicleStatus.h"
 #include "protocol/Validator.h"
+#include "protocol/Deserializer.h"
 
 #include <array>
 #include <cstdint>
@@ -83,5 +84,57 @@ int main()
 
     close(sockFd);
 
+    //차량 상태 데이터 저장 구조체
+    VehicleStatus status{};
+
+    //역직렬화
+    if (!deserializeVehicleStatus(buffer.data(), length, status))
+    {
+        cerr << "Deserialization failed" << endl;
+
+        return 1;
+    }
+
+    const auto result = validateVehicleStatus(status);
+
+    if (result != ValidationResult::Success)
+    {
+        cerr << "Invalid incoming status: "
+             << validationResultName(result) << endl;
+
+        return 1;
+    }
+
+    cout << "Valid vehicle status" << endl;
+
+    // 복원된 차량 상태 출력
+    cout << "Vehicle ID: "
+         << status.vehicleId << endl;
+
+    cout << "Session ID: "
+         << status.sessionId << endl;
+
+    cout << "Sequence Number: "
+         << status.sequenceNumber << endl;
+
+    cout << "Timestamp: "
+         << status.timestamp << endl;
+
+    cout << "Position X: "
+         << status.positionX << endl;
+
+    cout << "Position Y: "
+         << status.positionY << endl;
+
+    cout << "Velocity: "
+         << status.velocity << endl;
+
+    cout << "Acceleration: "
+         << status.acceleration << endl;
+
+    cout << "Heading: "
+         << status.heading << endl;
+
+    
     return 0;
 }
