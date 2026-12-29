@@ -82,6 +82,7 @@ endfunction()
 add_protocol_test(validator)
 add_protocol_test(serializer)
 add_protocol_test(deserializer)
+add_protocol_test(udp_integration)
 
 #UDP 수신 프로그램 생성
 add_executable(udp_receiver
