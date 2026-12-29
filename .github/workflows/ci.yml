@@ -44,7 +44,7 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
           status=0
-          for module in validator serializer deserializer; do
+          for module in validator serializer deserializer udp_integration; do
             cmake --build build --target "${module}_report" || status=1
             test -s "results/gtest/${module}/latest.json" || status=1
           done

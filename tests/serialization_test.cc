@@ -2,6 +2,7 @@
 #include "protocol/Serializer.h"
 #include "protocol/Deserializer.h"
 #include "protocol/Validator.h"
+#include "vehicle_status_compare.h"
 
 #include <iostream>
 #include <cstdint>
@@ -27,60 +28,6 @@ const uint8_t expectedBuffer[] = {
     0xFF, 0x06,              // Acceleration
     0x23, 0x28               // Heading
 };
-
-
-
-//원본 데이터와 복원 데이터 비교 Rount trip test
-bool compareVehicleStatus(const VehicleStatus& original, const VehicleStatus& received)
-{
-    if (original.vehicleId != received.vehicleId)
-    {
-        return false;
-    }
-
-    if (original.sessionId != received.sessionId)
-    {
-        return false;
-    }
-
-    if (original.sequenceNumber != received.sequenceNumber)
-    {
-        return false;
-    }
-
-    if (original.timestamp != received.timestamp)
-    {
-        return false;
-    }
-
-    if (original.positionX != received.positionX)
-    {
-        return false;
-    }
-
-    if (original.positionY != received.positionY)
-    {
-        return false;
-    }
-
-    if (original.velocity != received.velocity)
-    {
-        return false;
-    }
-
-    if (original.acceleration != received.acceleration)
-    {
-        return false;
-    }
-
-    if (original.heading != received.heading)
-    {
-        return false;
-    }
-
-    return true;
-}
-
 
 int main()
 {

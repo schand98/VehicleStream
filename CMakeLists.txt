@@ -82,3 +82,22 @@ endfunction()
 add_protocol_test(validator)
 add_protocol_test(serializer)
 add_protocol_test(deserializer)
+add_protocol_test(udp_integration)
+
+#UDP 수신 프로그램 생성
+add_executable(udp_receiver
+    src/network/udp_receiver.cc
+)
+
+target_link_libraries(udp_receiver PRIVATE
+    vehicle_protocol
+)
+
+#UDP 송신 프로그램 생성
+add_executable(udp_sender
+    src/network/udp_sender.cc
+)
+
+target_link_libraries(udp_sender PRIVATE
+    vehicle_protocol
+)
